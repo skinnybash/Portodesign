@@ -1,0 +1,54 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pembuat Portofolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;display:grid;grid-template-columns:340px 1fr;height:100vh}
+form{padding:16px;overflow:auto;background:#f4f4f6;display:grid;gap:8px;align-content:start}
+input,textarea,select,button{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font:inherit}
+button{background:#111;color:#fff;cursor:pointer}fieldset{border:1px solid #ccc;border-radius:8px;display:grid;gap:6px}
+iframe{width:100%;height:100%;border:0}
+@media(max-width:800px){body{display:block;height:auto}iframe{height:80vh}}
+</style>
+<form id=f oninput=r()>
+<h3>Pembuat Portofolio</h3>
+<input name=nama placeholder="Nama lengkap">
+<input name=profesi placeholder="Profesi, mis. Desainer Grafis">
+<textarea name=tentang rows=4 placeholder="Tentang saya"></textarea>
+<input name=skill placeholder="Keahlian (pisahkan dengan koma)">
+<label>Foto profil<input name=foto type=file accept="image/*" onchange="up(this,400)"></label>
+<input name=email placeholder="Email">
+<input name=wa placeholder="WhatsApp (mis. 62812...)">
+<input name=ig placeholder="Username Instagram">
+<label>Warna aksen<input type=color name=w value=#4f46e5></label>
+<select name=tema><option value=0>Tema terang<option value=1>Tema gelap</select>
+<div id=ps style="display:grid;gap:8px"></div>
+<button type=button onclick=add()>+ Tambah proyek</button>
+<button type=button onclick=dl() style="background:#16a34a">⬇ Unduh index.html</button>
+</form>
+<iframe id=pv></iframe>
+<script>
+const e=s=>(s||'').replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),v=n=>f.elements[n].value;
+function up(i,m){const x=i.files[0];if(!x)return;const im=new Image;im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);i.u=c.toDataURL('image/jpeg',.8);r()};im.src=URL.createObjectURL(x)}
+function add(){ps.insertAdjacentHTML('beforeend',`<fieldset class=p><input placeholder="Judul proyek"><textarea rows=2 placeholder="Deskripsi"></textarea><input placeholder="Link proyek (opsional)"><input type=file accept="image/*" onchange="up(this,900)"><button type=button onclick="this.parentNode.remove();r()">Hapus</button></fieldset>`)}
+function h(){
+const P=[...document.querySelectorAll('.p')].map(p=>[...p.children]).filter(c=>c[0].value),
+S=v('skill').split(',').map(s=>s.trim()).filter(Boolean),d=v('tema')=='1',a=v('w'),n=e(v('nama'))||'Nama Anda',
+k=[v('email')&&`<a href="mailto:${e(v('email'))}">Email</a>`,v('wa')&&`<a href="https://wa.me/${v('wa').replace(/\D/g,'')}">WhatsApp</a>`,v('ig')&&`<a href="https://instagram.com/${e(v('ig').replace('@',''))}">Instagram</a>`].filter(Boolean),
+o=f.elements.foto.u;
+return `<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${n} — Portofolio</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui;background:${d?'#111':'#fff'};color:${d?'#eee':'#222'}}
+main{max-width:900px;margin:auto;padding:48px 20px}header{text-align:center}
+header img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid ${a}}
+h1{margin:12px 0 0;font-size:2.4rem}h2{color:${a};margin-top:48px}.pr{color:${a};font-size:1.2rem}
+.c span{display:inline-block;margin:3px;padding:4px 12px;border-radius:99px;background:${a};color:#fff;font-size:.9rem}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.g div{border:1px solid ${d?'#333':'#ddd'};border-radius:12px;overflow:hidden}.g img{width:100%;height:170px;object-fit:cover}.g div>*:not(img){margin:12px}
+p{white-space:pre-line}a{color:${a};font-weight:600;margin:0 8px}footer{text-align:center;margin-top:48px;opacity:.6}
+</style><main><header>${o?`<img src="${o}">`:''}<h1>${n}</h1><div class=pr>${e(v('profesi'))||'Profesi Anda'}</div></header>
+${v('tentang')?`<h2>Tentang</h2><p>${e(v('tentang'))}</p>`:''}
+${S.length?`<h2>Keahlian</h2><div class=c>${S.map(s=>`<span>${e(s)}</span>`).join('')}</div>`:''}
+${P.length?`<h2>Proyek</h2><div class=g>${P.map(c=>`<div>${c[3].u?`<img src="${c[3].u}">`:''}<h3>${e(c[0].value)}</h3><p>${e(c[1].value)}</p>${/^https?:/.test(c[2].value)?`<a href="${e(c[2].value)}" target=_blank>Lihat proyek →</a>`:''}</div>`).join('')}</div>`:''}
+${k.length?`<h2>Kontak</h2><p>${k.join('')}</p>`:''}
+<footer>© ${new Date().getFullYear()} ${n}</footer></main>`}
+const r=()=>pv.srcdoc=h();
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h()],{type:'text/html'}));a.download='index.html';a.click()}
+add();r();
+</script>
