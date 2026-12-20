@@ -1,14 +1,25 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pembuat Portofolio</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Urporto</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px system-ui;display:grid;grid-template-columns:340px 1fr;height:100vh}
-form{padding:16px;overflow:auto;background:#f4f4f6;display:grid;gap:8px;align-content:start}
-input,textarea,select,button{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font:inherit}
-button{background:#111;color:#fff;cursor:pointer}fieldset{border:1px solid #ccc;border-radius:8px;display:grid;gap:6px}
-iframe{width:100%;height:100%;border:0}
-@media(max-width:800px){body{display:block;height:auto}iframe{height:80vh}}
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui;color:#fff;height:100vh;display:grid;grid-template-columns:350px 1fr;gap:16px;padding:16px;background:#0f0c29;overflow:hidden}
+body::before,body::after{content:"";position:fixed;width:50vmax;height:50vmax;border-radius:50%;filter:blur(90px);opacity:.55;z-index:-1;animation:m 14s ease-in-out infinite alternate}
+body::before{background:#7c3aed;top:-15vmax;left:-10vmax}body::after{background:#06b6d4;bottom:-15vmax;right:-10vmax;animation-delay:-7s}
+@keyframes m{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+.k,form,.fr{background:rgba(255,255,255,.1);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.25);border-radius:22px;box-shadow:0 8px 32px #0005,inset 0 1px 0 rgba(255,255,255,.3)}
+form{padding:20px;overflow:auto;display:grid;gap:10px;align-content:start}
+h3{margin:0 0 4px;font-size:1.3rem;background:linear-gradient(90deg,#fff,#a5f3fc);-webkit-background-clip:text;color:transparent}
+input,textarea,select,button{width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.25);border-radius:12px;font:inherit;color:#fff;background:rgba(255,255,255,.1);outline:0;transition:.2s}
+::placeholder{color:#fffa}option{color:#000}
+input:focus,textarea:focus,select:focus{border-color:#a5f3fc;box-shadow:0 0 0 3px #a5f3fc44}
+input[type=color]{height:40px;padding:3px}label{display:grid;gap:4px;font-size:12px;opacity:.85}
+button{cursor:pointer;font-weight:600;background:linear-gradient(135deg,#8b5cf655,#06b6d455)}button:hover{transform:translateY(-2px);background:linear-gradient(135deg,#8b5cf6aa,#06b6d4aa)}
+fieldset{border:1px solid rgba(255,255,255,.25);border-radius:16px;display:grid;gap:8px;background:rgba(0,0,0,.12)}
+.fr{padding:8px;overflow:hidden}iframe{width:100%;height:100%;border:0;border-radius:16px}
+form::-webkit-scrollbar{width:0}
+@media(max-width:800px){body{display:block;height:auto;overflow:auto}form{margin-bottom:16px}.fr{height:80vh}}
 </style>
 <form id=f oninput=r()>
-<h3>Pembuat Portofolio</h3>
+<h3>✨ Urporto</h3>
 <input name=nama placeholder="Nama lengkap">
 <input name=profesi placeholder="Profesi, mis. Desainer Grafis">
 <textarea name=tentang rows=4 placeholder="Tentang saya"></textarea>
@@ -17,13 +28,13 @@ iframe{width:100%;height:100%;border:0}
 <input name=email placeholder="Email">
 <input name=wa placeholder="WhatsApp (mis. 62812...)">
 <input name=ig placeholder="Username Instagram">
-<label>Warna aksen<input type=color name=w value=#4f46e5></label>
-<select name=tema><option value=0>Tema terang<option value=1>Tema gelap</select>
-<div id=ps style="display:grid;gap:8px"></div>
+<label>Warna aksen<input type=color name=w value=#8b5cf6></label>
+<select name=tema><option value=1>Tema gelap<option value=0>Tema terang</select>
+<div id=ps style="display:grid;gap:10px"></div>
 <button type=button onclick=add()>+ Tambah proyek</button>
-<button type=button onclick=dl() style="background:#16a34a">⬇ Unduh index.html</button>
+<button type=button onclick=dl() style="background:linear-gradient(135deg,#16a34a,#10b981)">⬇ Unduh index.html</button>
 </form>
-<iframe id=pv></iframe>
+<div class=fr><iframe id=pv></iframe></div>
 <script>
 const e=s=>(s||'').replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),v=n=>f.elements[n].value;
 function up(i,m){const x=i.files[0];if(!x)return;const im=new Image;im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);i.u=c.toDataURL('image/jpeg',.8);r()};im.src=URL.createObjectURL(x)}
@@ -31,22 +42,37 @@ function add(){ps.insertAdjacentHTML('beforeend',`<fieldset class=p><input place
 function h(){
 const P=[...document.querySelectorAll('.p')].map(p=>[...p.children]).filter(c=>c[0].value),
 S=v('skill').split(',').map(s=>s.trim()).filter(Boolean),d=v('tema')=='1',a=v('w'),n=e(v('nama'))||'Nama Anda',
-k=[v('email')&&`<a href="mailto:${e(v('email'))}">Email</a>`,v('wa')&&`<a href="https://wa.me/${v('wa').replace(/\D/g,'')}">WhatsApp</a>`,v('ig')&&`<a href="https://instagram.com/${e(v('ig').replace('@',''))}">Instagram</a>`].filter(Boolean),
+k=[v('email')&&`<a href="mailto:${e(v('email'))}">✉ Email</a>`,v('wa')&&`<a href="https://wa.me/${v('wa').replace(/\D/g,'')}">💬 WhatsApp</a>`,v('ig')&&`<a href="https://instagram.com/${e(v('ig').replace('@',''))}">📸 Instagram</a>`].filter(Boolean),
 o=f.elements.foto.u;
 return `<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${n} — Portofolio</title><style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui;background:${d?'#111':'#fff'};color:${d?'#eee':'#222'}}
-main{max-width:900px;margin:auto;padding:48px 20px}header{text-align:center}
-header img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid ${a}}
-h1{margin:12px 0 0;font-size:2.4rem}h2{color:${a};margin-top:48px}.pr{color:${a};font-size:1.2rem}
-.c span{display:inline-block;margin:3px;padding:4px 12px;border-radius:99px;background:${a};color:#fff;font-size:.9rem}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.g div{border:1px solid ${d?'#333':'#ddd'};border-radius:12px;overflow:hidden}.g img{width:100%;height:170px;object-fit:cover}.g div>*:not(img){margin:12px}
-p{white-space:pre-line}a{color:${a};font-weight:600;margin:0 8px}footer{text-align:center;margin-top:48px;opacity:.6}
-</style><main><header>${o?`<img src="${o}">`:''}<h1>${n}</h1><div class=pr>${e(v('profesi'))||'Profesi Anda'}</div></header>
-${v('tentang')?`<h2>Tentang</h2><p>${e(v('tentang'))}</p>`:''}
-${S.length?`<h2>Keahlian</h2><div class=c>${S.map(s=>`<span>${e(s)}</span>`).join('')}</div>`:''}
-${P.length?`<h2>Proyek</h2><div class=g>${P.map(c=>`<div>${c[3].u?`<img src="${c[3].u}">`:''}<h3>${e(c[0].value)}</h3><p>${e(c[1].value)}</p>${/^https?:/.test(c[2].value)?`<a href="${e(c[2].value)}" target=_blank>Lihat proyek →</a>`:''}</div>`).join('')}</div>`:''}
-${k.length?`<h2>Kontak</h2><p>${k.join('')}</p>`:''}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--a:${a};--g:${d?'rgba(255,255,255,.07)':'rgba(255,255,255,.55)'};--b:${d?'rgba(255,255,255,.18)':'rgba(255,255,255,.9)'}}
+body{margin:0;font:16px/1.7 system-ui;background:${d?'#0b0b16':'#eef1ff'};color:${d?'#eee':'#1e1b3a'};min-height:100vh}
+body::before,body::after{content:"";position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(100px);opacity:${d?.45:.5};z-index:-1;animation:m 16s ease-in-out infinite alternate}
+body::before{background:var(--a);top:-18vmax;left:-12vmax}body::after{background:#ec4899;bottom:-18vmax;right:-12vmax;animation-delay:-8s}
+@keyframes m{to{transform:translate(9vmax,7vmax) scale(1.2)}}@keyframes u{from{opacity:0;transform:translateY(24px)}}
+main{max-width:920px;margin:auto;padding:40px 18px;display:grid;gap:22px}
+.k{background:var(--g);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--b);border-radius:28px;box-shadow:0 10px 40px #0003,inset 0 1px 0 ${d?'#fff3':'#fff'};padding:28px;animation:u .7s both}
+header{text-align:center;padding:44px 24px}
+header img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--b);box-shadow:0 0 0 6px var(--g),0 10px 30px var(--a)}
+h1{margin:14px 0 0;font-size:clamp(2rem,6vw,3rem);line-height:1.15;background:linear-gradient(90deg,${d?'#fff':'#1e1b3a'},var(--a));-webkit-background-clip:text;color:transparent}
+.pr{color:var(--a);font-size:1.2rem;font-weight:600;letter-spacing:.5px}
+h2{margin:0 0 12px;font-size:1.3rem}h2::after{content:"";display:block;width:44px;height:4px;border-radius:9px;background:var(--a);margin-top:6px}
+p{white-space:pre-line;margin:0}.c span{display:inline-block;margin:4px;padding:6px 16px;border-radius:99px;background:var(--g);border:1px solid var(--b);font-size:.9rem;font-weight:600;transition:.25s}
+.c span:hover{background:var(--a);color:#fff;transform:translateY(-3px)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.g>div{background:var(--g);border:1px solid var(--b);border-radius:20px;overflow:hidden;transition:.3s}
+.g>div:hover{transform:translateY(-8px);box-shadow:0 16px 40px #0004}
+.g img{width:100%;height:170px;object-fit:cover;display:block}.g>div>*:not(img){margin:14px}.g h3{margin-bottom:4px}
+a{color:inherit;text-decoration:none;font-weight:600}.g a{color:var(--a)}
+.t{display:flex;flex-wrap:wrap;gap:10px}.t a{padding:10px 20px;border-radius:99px;background:var(--g);border:1px solid var(--b);transition:.25s}
+.t a:hover{background:var(--a);color:#fff;transform:translateY(-3px);box-shadow:0 8px 20px var(--a)}
+footer{text-align:center;opacity:.6;font-size:.9rem}
+</style><main><header class=k>${o?`<img src="${o}">`:''}<h1>${n}</h1><div class=pr>${e(v('profesi'))||'Profesi Anda'}</div></header>
+${v('tentang')?`<section class=k><h2>Tentang</h2><p>${e(v('tentang'))}</p></section>`:''}
+${S.length?`<section class=k><h2>Keahlian</h2><div class=c>${S.map(s=>`<span>${e(s)}</span>`).join('')}</div></section>`:''}
+${P.length?`<section class=k><h2>Proyek</h2><div class=g>${P.map(c=>`<div>${c[3].u?`<img src="${c[3].u}">`:''}<h3>${e(c[0].value)}</h3><p>${e(c[1].value)}</p>${/^https?:/.test(c[2].value)?`<a href="${e(c[2].value)}" target=_blank>Lihat proyek →</a>`:''}</div>`).join('')}</div></section>`:''}
+${k.length?`<section class=k><h2>Kontak</h2><div class=t>${k.join('')}</div></section>`:''}
 <footer>© ${new Date().getFullYear()} ${n}</footer></main>`}
 const r=()=>pv.srcdoc=h();
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h()],{type:'text/html'}));a.download='index.html';a.click()}
